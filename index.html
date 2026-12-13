@@ -20,6 +20,7 @@ input{font:inherit;width:100%;box-sizing:border-box;padding:10px 14px;border:1px
 dialog{width:min(620px,calc(100% - 24px));max-height:90%;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#000a}dialog .art{max-height:380px;object-fit:contain;background:#fcfaf5}.body{padding:16px 20px 24px}h3{margin-top:16px;color:var(--acc)}
 #x{position:absolute;right:10px;top:10px}footer{text-align:center;color:var(--mute);padding:24px 16px}
+select{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit}button:disabled{opacity:.45}
 #tabs{display:flex;gap:4px;margin-top:16px;border-bottom:1px solid var(--line)}#tabs button{border:0;border-radius:8px 8px 0 0;background:none;padding:10px 16px}
 #tabs button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
 .panel h3{margin:14px 0 6px;color:var(--ink);font-size:1rem}.chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -43,7 +44,7 @@ summary{cursor:pointer;margin:4px 0 8px;color:var(--acc);font-weight:700}.frow{d
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700&display=swap"></head>
 <body><header><h1>基酒調酒圖鑑</h1><p>120 款經典調酒，加上 30 款超商就能完成的喝法。</p>
-<nav id="tabs"><button data-t="list">酒譜</button><button data-t="pantry">我的材料</button><button data-t="pick">幫我選</button><button data-t="fav">收藏</button><button data-t="shop">採買</button></nav>
+<nav id="tabs"><button data-t="list">酒譜</button><button data-t="pantry">我的材料</button><button data-t="pick">幫我選</button><button data-t="fav">收藏</button><button data-t="shop">聚會</button></nav>
 <div class="panel" id="panel"></div><input id="q" placeholder="搜尋酒名或材料，例如：薄荷" aria-label="搜尋"><p id="count"></p></header>
 <main><div id="grid"></div></main><footer>插圖為示意圖。超商品項依門市販售為準。未滿十八歲禁止飲酒；喝酒不開車。</footer>
 <dialog id="dlg"><button id="x">關閉</button><div id="detail"></div></dialog>
@@ -79,7 +80,7 @@ const I=[
 [/威士忌/,"威士忌","基酒",40,1.2],[/干邑香甜|柑橘|君度|藍柑橘/,"橙酒／柑橘香甜酒","酒類",35,1.4],[/蘋果白蘭地/,"蘋果白蘭地","基酒",40,1.8],[/干邑/,"白蘭地／干邑","基酒",40,2],[/皮斯可/,"皮斯可","基酒",40,1.5],[/高粱/,"高粱","基酒",58,.9],[/燒酒/,"韓國燒酒","基酒",16,.3],
 [/香艾/,"香艾酒","酒類",17,.7],[/金巴利/,"金巴利","酒類",25,1],[/Aperol/,"Aperol","酒類",11,.9],[/夏特勒茲/,"夏特勒茲","酒類",50,3],[/班尼狄克汀/,"班尼狄克汀","酒類",40,2],[/瑪拉斯奇諾/,"瑪拉斯奇諾","酒類",32,1.6],[/紫羅蘭/,"紫羅蘭香甜酒","酒類",20,1.6],[/Amaro/,"Amaro","酒類",35,2],[/Drambuie/,"蜂蜜香甜酒","酒類",40,1.8],[/Galliano/,"香草酒","酒類",30,1.6],
 [/咖啡香甜/,"咖啡香甜酒","酒類",20,1],[/奶酒/,"奶酒","酒類",17,1],[/杏仁香甜/,"杏仁香甜酒","酒類",28,1],[/櫻桃香甜/,"櫻桃香甜酒","酒類",25,1.2],[/黑醋栗|黑莓|黑覆盆子/,"莓果香甜酒","酒類",17,1.1],[/薄荷香甜/,"薄荷香甜酒","酒類",22,1],[/可可香甜/,"可可香甜酒","酒類",22,1],[/水蜜桃香甜/,"水蜜桃香甜酒","酒類",20,1],[/哈密瓜香甜/,"哈密瓜香甜酒","酒類",20,1.1],[/法勒南/,"法勒南香甜酒","酒類",11,1.5],
-[/香檳|Prosecco/,"氣泡酒／香檳","酒類",12,.8],[/波特酒/,"波特酒","酒類",20,.9],[/紅酒/,"紅酒","酒類",13,.5],[/啤酒(?!.*薑)|^啤酒/,"啤酒","酒類",5,.2],[/梅酒/,"梅酒","酒類",12,.6],
+[/香檳|Prosecco/,"氣泡酒／香檳","酒類",12,.8],[/波特酒/,"波特酒","酒類",20,.9],[/紅酒/,"紅酒","酒類",13,.5],[/(?<!薑汁)啤酒/,"啤酒","酒類",5,.2],[/梅酒/,"梅酒","酒類",12,.6],
 [/薑汁啤酒/,"薑汁啤酒","飲料",0,.3],[/通寧/,"通寧水","飲料",0,.15],[/蘇打水|氣泡水/,"蘇打水／氣泡水","飲料",0,.06],[/蘋果西打/,"蘋果西打","飲料",0,.06],[/舒跑/,"舒跑","飲料",0,.06],[/麥香/,"麥香紅茶","飲料",0,.05],[/可爾必思/,"可爾必思","飲料",0,.2],[/沙士/,"黑松沙士","飲料",0,.06],[/養樂多/,"養樂多","飲料",0,.1],[/雪碧/,"雪碧","飲料",0,.06],[/可樂(?!達)/,"可樂","飲料",0,.06],[/葡萄柚汽水/,"葡萄柚汽水","飲料",0,.1],[/無糖綠茶/,"無糖綠茶","飲料",0,.05],[/蜂蜜檸檬飲/,"蜂蜜檸檬飲","飲料",0,.1],[/冰美式/,"超商冰美式","飲料",0,.15],[/冰拿鐵/,"超商冰拿鐵","飲料",0,.18],[/熱咖啡|濃縮咖啡/,"咖啡","飲料",0,.2],
 [/萊姆|檸檬汁/,"檸檬／萊姆","果汁與生鮮",0,.3],[/柳橙汁/,"柳橙汁","果汁與生鮮",0,.12],[/鳳梨汁/,"鳳梨汁","果汁與生鮮",0,.12],[/蔓越莓/,"蔓越莓汁","果汁與生鮮",0,.15],[/葡萄柚/,"葡萄柚汁","果汁與生鮮",0,.15],[/葡萄汁/,"葡萄汁","果汁與生鮮",0,.12],[/番茄汁/,"番茄汁","果汁與生鮮",0,.1],[/百香果/,"百香果汁","果汁與生鮮",0,.25],[/水蜜桃果泥/,"水蜜桃果泥","果汁與生鮮",0,.4],
 [/鮮奶油/,"鮮奶油","其他",0,.25],[/鮮奶/,"牛奶","其他",0,.1],[/蛋白|蛋黃/,"雞蛋","其他",0,.25],[/椰漿/,"椰漿","其他",0,.2],[/紅石榴/,"紅石榴糖漿","其他",0,.4],[/覆盆子糖漿|葡萄柚肉桂|杏仁糖漿|接骨木/,"風味糖漿","其他",0,.5],[/蜂蜜/,"蜂蜜","其他",0,.4],[/冰淇淋|霜淇淋/,"冰淇淋","其他",0,.5],[/伍斯特|Tabasco/,"辣醬與伍斯特醬","其他",0,.5]];
@@ -93,20 +94,37 @@ for(const d of R){let v=0,a=0,c=0;for(const t of d.i){const r=info(t),m=ml(t);v+
  d.abv=Math.round(a/(v*(1+water))*100);d.cost=Math.round(c/5)*5;d.s=d.abv<13?1:d.abv<23?2:3;
  d.need=[...new Set(d.i.map(t=>info(t)).filter(r=>r[2]).map(r=>r[1]))]}
 const S=["","低","中","高"];
-let tab="list",cur="A",picks={},rand=null,flt={abv:"",taste:"",sort:""},cups=1;
-const shop=load("shop",{});
+let tab="list",cur="A",picks={},only=false,flt={abv:"",taste:"",sort:""},cups=1;
+const shop=load("shop",{}),party=load("party",{n:4,per:2});
+const MAX=99,clamp=v=>Math.max(1,Math.min(MAX,v));
 const scale=(t,n)=>n==1?t:t.replace(/(半|\d+(?:\.\d+)?)(\s?)(ml|g|大匙|小匙|小塊|吧匙|瓶|球|支|顆|杯|片|滴|抖振|個)/,(m,v,sp,u)=>+((v=="半"?.5:+v)*n).toFixed(1)+sp+u);
 function shopping(){const sum={};for(const [name,n] of Object.entries(shop)){const d=R.find(x=>x.n==name);if(!d)continue;
  for(const t of d.i){const k=t.split(" ")[0],m=t.slice(k.length).match(/(半|\d+(?:\.\d+)?)\s?(ml|g|大匙|小匙|小塊|吧匙|瓶|球|支|顆|杯|片|滴|抖振|個)/);
   const o=sum[k]||(sum[k]={});if(m)o[m[2]]=(o[m[2]]||0)+(m[1]=="半"?.5:+m[1])*n;else o[""]=1}}
- return Object.entries(sum).map(([k,o])=>k+"　"+Object.entries(o).map(([u,v])=>u?+v.toFixed(1)+u:"適量").join("＋"))}
+ return Object.entries(sum).map(([k,o])=>{const g=info(k)[2],btl=(g=="基酒"||g=="酒類")&&o.ml>=100?`（約 ${(o.ml/700).toFixed(1)} 瓶 700ml）`:"";return k+"　"+Object.entries(o).map(([u,v])=>u?+v.toFixed(1)+u:"適量").join("＋")+btl})}
+function partyBox(){const names=Object.keys(shop),total=party.n*party.per,now=names.reduce((a,n)=>a+shop[n],0),cost=names.reduce((a,n)=>a+(R.find(d=>d.n==n)?.cost||0)*shop[n],0);
+ const step=(k,label,unit)=>`<div class="row"><b>${label}</b><span><button data-p="${k}" data-v="-1" aria-label="${label}減一">−</button> ${party[k]} ${unit} <button data-p="${k}" data-v="1" aria-label="${label}加一">＋</button></span></div>`;
+ return `<h3>聚會模式</h3>`+step("n","人數","人")+step("per","每人喝","杯")+`<p>一共要準備 <b>${total}</b> 杯。</p><select id="pick1" aria-label="加入一款調酒"><option value="">＋ 加入一款調酒…</option>${Object.entries(B).filter(([k])=>k!="A").map(([k,v])=>`<optgroup label="${v}">${R.filter(d=>d.b==k&&!(d.n in shop)).map(d=>`<option>${d.n}</option>`).join("")}</optgroup>`).join("")}</select>`
+  +(names.length?`<div class="acts"><button data-split ${names.length>total?"disabled":""}>把 ${total} 杯平均分給 ${names.length} 款</button></div>`+(names.length>total?"<p><small>酒款比總杯數多，請移除幾款。</small></p>":""):"")
+  +(names.length?`<p>目前清單 <b>${now}</b> 杯，材料成本約 <b>$${cost}</b>，每人約 $${Math.round(cost/party.n)}。</p><p><small>成本是依用量分攤的估算；整瓶購買的實際花費會比較高。</small></p>`:"")}
 const FL={abv:["酒精濃度",[["","全部"],["1","低"],["2","中"],["3","高"]]],taste:["口味",[["","全部"],["酸甜","酸甜"],["清爽","清爽"],["苦甜","苦甜"],["香濃","香濃"],["果香","果香"]]],sort:["排序",[["","預設"],["a+","濃度低到高"],["a-","濃度高到低"],["c+","成本低到高"],["c-","成本高到低"]]]};
 const miss=d=>d.need.filter(x=>!have.has(x));
 const card=(d,note="")=>{const i=R.indexOf(d),on=fav.has(d.n);return `<div class="cell"><button class="card" data-i="${i}">${art(d,i)}<div><b>${d.n}</b><small>${d.e}</small><small>約 ${d.abv}%｜$${d.cost}</small>${note?`<small class="miss">${note}</small>`:""}</div></button><button class="fav" data-f="${i}" aria-pressed="${on}" aria-label="收藏 ${d.n}">${on?"★":"☆"}</button></div>`};
 const chip=(label,on,attr)=>`<button ${attr} aria-pressed="${on}">${label}</button>`;
-const Q=[["taste","今天想喝什麼味道？",["酸甜","清爽","苦甜","香濃","果香"]],["power","酒感？",["低","中","高"]],["fizz","要氣泡嗎？",["要","不要"]]];
+const Q=[["like","喜歡的味道（可複選）",["酸甜","清爽","果香","苦甜","香濃"]],["no","不想要（可複選）",["苦味","酒精感太重"]],["power","想喝多濃？",["微醺","一般","濃烈"]],["fizz","要氣泡嗎？",["要","不要"]],["scene","什麼場合？",["聚會","約會","獨自放鬆"]]];
+const MULTI=["like","no"],PW={微醺:1,一般:2,濃烈:3};
 const TASTE={酸甜:/酸/,清爽:/清|薄荷|氣泡/,苦甜:/苦/,香濃:/奶|咖啡|巧克力|濃|醇|甜點/,果香:/果|莓|橙|蜜桃|柑橘|梅/};
 const fizzy=d=>/蘇打|氣泡|香檳|啤酒|汽水|可樂|通寧|Prosecco|雪碧|西打|沙士/.test(d.i.join());
+const bitter=d=>/苦/.test(d.f)||/金巴利|Aperol|Fernet|Amaro|通寧/.test(d.i.join());
+const SCENE={聚會:[d=>["build","cvs"].includes(d.m)&&d.s<3,"做法簡單，適合一次做很多杯"],約會:[d=>["mart","coup","flut","wine"].includes(d.g),"用高腳杯，看起來精緻"],獨自放鬆:[d=>d.g=="rock"||d.g=="irish"||d.m=="stir","適合慢慢喝"]};
+function why(d,p){const r=[];for(const t of p.like||[])if(TASTE[t].test(d.f))r.push([4,t+"口味"]);
+ if(p.power&&d.s==PW[p.power])r.push([3,`酒感符合「${p.power}」（約 ${d.abv}%）`]);
+ if(p.fizz&&(p.fizz=="要")==fizzy(d))r.push([2,fizzy(d)?"有氣泡":"不含氣泡"]);
+ if(p.scene&&SCENE[p.scene][0](d))r.push([2,SCENE[p.scene][1]]);return r}
+function recommend(p){const no=p.no||[];return R.filter(d=>!(no.includes("苦味")&&bitter(d))&&!(no.includes("酒精感太重")&&d.s==3))
+ .map(d=>{const r=why(d,p);return [r.reduce((a,x)=>a+x[0],0),Math.random(),d,r.map(x=>x[1]).join("、")||"避開了你不想要的味道"]}).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,3).map(x=>[x[2],x[3]])}
+const surprise=()=>[...R].sort(()=>Math.random()-.5).slice(0,3).map(d=>[d,`${d.f}｜酒感${S[d.s]}｜${fizzy(d)?"有":"無"}氣泡`]);
+let recs=null,recTitle="";
 function draw(){
  [...$("tabs").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.t==tab));
  let top="",grid="",count="";
@@ -119,19 +137,19 @@ function draw(){
   const open=flt.open||flt.abv||flt.taste||flt.sort;
   top=hero+`<nav class="chips" id="nav">${Object.entries(B).map(([k,v])=>chip(`${v} ${k=="A"?R.length:R.filter(d=>d.b==k).length}`,k==cur,`data-k="${k}"`)).join("")}</nav><details id="flt" ${open?"open":""}><summary>篩選與排序</summary>${Object.entries(FL).map(([k,[t,o]])=>`<div class="frow"><b>${t}</b><div class="chips">${o.map(([v,l])=>chip(l,flt[k]==v,`data-fk="${k}" data-v="${v}"`)).join("")}</div></div>`).join("")}</details>`}
  if(tab=="shop"){const names=Object.keys(shop);
-  top=names.length?`<h3>要調的酒</h3>`+names.map(n=>`<div class="row"><b>${n}</b><span><button data-m="${n}" data-v="-1" aria-label="少一杯">−</button> ${shop[n]} 杯 <button data-m="${n}" data-v="1" aria-label="多一杯">＋</button> <button data-rm="${n}">移除</button></span></div>`).join("")+`<h3>採買清單</h3><ul>${shopping().map(x=>`<li>${x}</li>`).join("")}</ul><p><small>冰塊和裝飾也要記得準備；超商品項以實際包裝容量為準。</small></p><div class="acts"><button data-copy>複製清單</button><button data-empty>清空</button></div><p id="copied"></p>`:`<p>清單是空的。打開任一款酒，選好杯數後按「加入採買清單」。</p>`;
+  top=partyBox()+(names.length?`<h3>要調的酒</h3>`+names.map(n=>`<div class="row"><b>${n}</b><span><button data-m="${n}" data-v="-1" aria-label="少一杯">−</button> ${shop[n]} 杯 <button data-m="${n}" data-v="1" aria-label="多一杯">＋</button> <button data-rm="${n}">移除</button></span></div>`).join("")+`<h3>採買清單</h3><ul>${shopping().map(x=>`<li>${x}</li>`).join("")}</ul><p><small>冰塊和裝飾也要記得準備；超商品項以實際包裝容量為準。</small></p><div class="acts"><button data-copy>複製清單</button><button data-empty>清空</button></div><p id="copied"></p>`:`<p>清單是空的。用上面的選單加酒，或打開任一款酒按「加入採買清單」。</p>`);
   grid=""}
  if(tab=="pantry"){const groups=["基酒","酒類","飲料","果汁與生鮮","其他"],all={};R.forEach(d=>d.i.forEach(t=>{const r=info(t);if(r[2])all[r[1]]=r[2]}));
   top=`<p>勾選手邊有的材料。冰塊、糖、鹽、水和裝飾物當作已經有。</p>`+groups.map(g=>`<h3>${g}</h3><div class="chips">${Object.keys(all).filter(k=>all[k]==g).map(k=>chip(k,have.has(k),`data-h="${k}"`)).join("")}</div>`).join("")+`<div class="acts"><button data-clear>全部清除</button></div>`;
-  if(have.size){const ok=R.filter(d=>!miss(d).length),near=R.filter(d=>miss(d).length==1&&d.need.length>1);
-   grid=`<h2 class="sec">現在就能調（${ok.length}）</h2>`+ok.map(d=>card(d)).join("")+`<h2 class="sec">只差一樣（${near.length}）</h2>`+near.map(d=>card(d,"還缺："+miss(d)[0])).join("")}
+  top+=`<div class="acts"><button data-only aria-pressed="${only}">${only?"✓ ":""}只看現有材料能做的</button></div>`;
+  if(have.size){const ok=R.filter(d=>!miss(d).length),near=R.filter(d=>miss(d).length==1&&d.need.length>1),
+    far=R.filter(d=>miss(d).length>=2&&miss(d).length<d.need.length).sort((a,b)=>miss(a).length-miss(b).length).slice(0,12);
+   grid=`<h2 class="sec">現在就能調（${ok.length}）</h2>`+ok.map(d=>card(d)).join("");
+   if(!only)grid+=`<h2 class="sec">只差一樣（${near.length}）</h2>`+near.map(d=>card(d,"還缺："+miss(d)[0])).join("")+(far.length?`<h2 class="sec">要再買兩樣以上（列出最接近的 ${far.length} 款）</h2>`+far.map(d=>card(d,"還缺："+miss(d).join("、"))).join(""):"")}
   count=have.size?"":"選好材料後，能調的酒會出現在這裡。"}
  if(tab=="pick"){
-  top=Q.map(([k,t,o])=>`<h3>${t}</h3><div class="chips">${o.map(v=>chip(v,picks[k]==v,`data-q="${k}" data-v="${v}"`)).join("")}</div>`).join("")+`<div class="acts"><button data-rand>隨機來一杯</button></div>`;
-  if(rand){grid=`<h2 class="sec">手氣推薦</h2>`+card(rand)}
-  else if(Object.keys(picks).length){const score=d=>(picks.taste&&TASTE[picks.taste].test(d.f)?4:0)+(picks.power&&S[d.s]==picks.power?2:0)+(picks.fizz&&(picks.fizz=="要")==fizzy(d)?2:0);
-   const L=R.map(d=>[score(d),Math.random(),d]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,4);
-   grid=`<h2 class="sec">最適合你的 4 款</h2>`+L.map(x=>card(x[2])).join("")}}
+  top=`<div class="acts"><button data-rand>不知道喝什麼，隨便推三款</button></div>`+Q.map(([k,t,o])=>`<h3>${t}</h3><div class="chips">${o.map(v=>chip(v,MULTI.includes(k)?(picks[k]||[]).includes(v):picks[k]==v,`data-q="${k}" data-v="${v}"`)).join("")}</div>`).join("")+(Object.keys(picks).length?`<div class="acts"><button data-reset>清除條件</button></div>`:"");
+  if(recs){grid=recs.length?`<h2 class="sec">${recTitle}</h2>`+recs.map(([d,w])=>card(d,w)).join(""):"";count=recs.length?"":"沒有符合的酒，少排除一項試試。"}}
  if(tab=="fav"){const L=R.filter(d=>fav.has(d.n));grid=L.map(d=>card(d)).join("");count=L.length?`收藏了 ${L.length} 款`:"還沒有收藏。點酒卡右上角的 ☆ 就會加進來。";top=`<p>收藏只存在這台裝置的瀏覽器裡。</p>`}
  const wasOpen=$("flt")?.open;$("panel").innerHTML=top;if(wasOpen&&$("flt"))$("flt").open=true;$("q").hidden=tab!="list";$("grid").innerHTML=grid;$("count").textContent=count}
 let last=null;
@@ -148,15 +166,20 @@ function detail(i){const d=R[i],[tool,st]=M[d.m];if(!$("dlg").open||last!=i)cups
 function toggle(set,k,key){set.has(k)?set.delete(k):set.add(k);save(key,[...set])}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b){if(e.target==$("dlg"))$("dlg").close();return}const a=b.dataset;
  if(b.id=="x")return $("dlg").close();
- if("t" in a){tab=a.t;rand=null}else if("k" in a)cur=a.k;else if("h" in a)toggle(have,a.h,"have");else if("clear" in a){have.clear();save("have",[])}
- else if("q" in a){picks[a.q]=picks[a.q]==a.v?undefined:a.v;if(!picks[a.q])delete picks[a.q];rand=null}
- else if("rand" in a)rand=R[Math.random()*R.length|0];
+ if("t" in a){tab=a.t;}else if("k" in a)cur=a.k;else if("h" in a)toggle(have,a.h,"have");else if("clear" in a){have.clear();save("have",[])}
+ else if("q" in a){const k=a.q,v=a.v;if(MULTI.includes(k)){const x=new Set(picks[k]||[]);x.has(v)?x.delete(v):x.add(v);x.size?picks[k]=[...x]:delete picks[k]}else picks[k]==v?delete picks[k]:picks[k]=v;
+  recs=Object.keys(picks).length?recommend(picks):null;recTitle="最適合你的 3 款"}
+ else if("rand" in a){recs=surprise();recTitle="今天就喝這三款之一"}
+ else if("reset" in a){picks={};recs=null}
+ else if("only" in a)only=!only;
  else if("f" in a){toggle(fav,R[a.f].n,"fav");if($("dlg").open)detail(+a.f)}
  else if("unphoto" in a){delete PHOTO[R[last].n];save("photo",PHOTO);detail(last)}
  else if("fk" in a)flt[a.fk]=a.v;
- else if("c" in a){cups=Math.max(1,Math.min(30,cups+ +a.c));return detail(last)}
+ else if("c" in a){cups=clamp(cups+ +a.c);return detail(last)}
  else if("add" in a){shop[R[a.add].n]=cups;save("shop",shop);detail(+a.add);$("added").textContent="　已加入「採買」分頁";draw();return}
- else if("m" in a){shop[a.m]=Math.max(1,Math.min(30,shop[a.m]+ +a.v));save("shop",shop)}
+ else if("m" in a){shop[a.m]=clamp(shop[a.m]+ +a.v);save("shop",shop)}
+ else if("p" in a){party[a.p]=Math.max(1,Math.min(a.p=="n"?30:6,party[a.p]+ +a.v));save("party",party)}
+ else if("split" in a){const k=Object.keys(shop),t=party.n*party.per;k.forEach((n,i)=>shop[n]=clamp(Math.floor(t/k.length)+(i<t%k.length?1:0)));save("shop",shop)}
  else if("rm" in a){delete shop[a.rm];save("shop",shop)}
  else if("empty" in a){for(const k in shop)delete shop[k];save("shop",shop)}
  else if("copy" in a){const t=shopping().join("\n");const fail=()=>$("copied").textContent="無法自動複製，請長按清單文字複製。";try{navigator.clipboard.writeText(t).then(()=>$("copied").textContent="已複製，可以貼給朋友。",fail)}catch(e){fail()}return}
@@ -165,6 +188,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b){
   if(navigator.share)navigator.share({title:d.n+"｜基酒調酒圖鑑",url}).catch(e=>{if(e.name!="AbortError")copy()});else copy();return}
  else if("i" in a)return detail(+a.i);else return;
  draw()});
+document.addEventListener("change",e=>{if(e.target.id=="pick1"&&e.target.value){shop[e.target.value]=party.per;save("shop",shop);draw()}});
 $("q").oninput=()=>{draw.q=$("q").value;draw()};
 draw();
 
